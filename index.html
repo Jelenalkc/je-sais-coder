@@ -3,120 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Question importante</title>
+<title>Diagnostic Vestimentaire</title>
 
 <style>
 body{
-    font-family: Arial, sans-serif;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+    margin:0;
     display:flex;
     justify-content:center;
     align-items:center;
-    height:100vh;
-    background:linear-gradient(135deg,#4f46e5,#7c3aed);
-    margin:0;
-    overflow:hidden;
+    min-height:100vh;
 }
 
 .card{
     background:white;
+    width:700px;
+    max-width:90%;
     padding:40px;
     border-radius:20px;
     text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
 }
 
 h1{
-    margin-bottom:30px;
+    color:#1e3a8a;
 }
 
 button{
+    padding:12px 20px;
+    margin:10px;
     border:none;
-    padding:12px 24px;
     border-radius:10px;
-    font-size:18px;
     cursor:pointer;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
 }
 
-#oui{
+button:hover{
+    background:#1d4ed8;
+}
+
+.answer{
+    display:block;
+    width:100%;
+}
+
+.progress{
+    height:10px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
     background:#22c55e;
-    color:white;
-    margin-right:15px;
-}
-
-#non{
-    background:#ef4444;
-    color:white;
-    position:fixed;
-}
-
-#resultat{
-    margin-top:20px;
-    font-size:22px;
-    font-weight:bold;
+    transition:.3s;
 }
 </style>
 </head>
-
 <body>
 
 <div class="card">
-    <h1>Bonjour Ludo,<br>allez-vous arrêter de porter des chemisettes ?</h1>
 
-    <button id="oui">Oui</button>
-    <button id="non">Non</button>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
 
-    <div id="resultat"></div>
+<div id="game"></div>
+
 </div>
 
 <script>
 
-const nonBtn = document.getElementById("non");
+const questions = [
 
-nonBtn.style.left = "55%";
-nonBtn.style.top = "55%";
+{
+title:"🧪 Institut National de Surveillance des Chemisettes",
+text:"Bonjour Ludo. Plusieurs collègues ont signalé des anomalies vestimentaires. Acceptez-vous de participer à ce diagnostic ?",
+answers:["Je participe"]
+},
 
-document.addEventListener("mousemove", function(e){
+{
+title:"Question 1",
+text:"Lorsque vous voyez une chemisette à manches courtes :",
+answers:[
+"Je change discrètement de trottoir",
+"Je demande conseil à une personne élégante",
+"Je me dis : magnifique, j'en prends trois"
+]
+},
 
-    const rect = nonBtn.getBoundingClientRect();
+{
+title:"Question 2",
+text:"Selon vous, la chemisette est :",
+answers:[
+"Une erreur de parcours",
+"Un avertissement de la nature",
+"L'apogée de la mode masculine"
+]
+},
 
-    const distance =
-        Math.sqrt(
-        Math.pow(e.clientX - (rect.left + rect.width/2),2) +
-        Math.pow(e.clientY - (rect.top + rect.height/2),2)
-        );
+{
+title:"Question 3",
+text:"Que ressentez-vous devant un polo bien coupé ?",
+answers:[
+"Du respect",
+"De l'admiration",
+"De la jalousie"
+]
+},
 
-    if(distance < 120){
+{
+title:"Question 4",
+text:"Combien de chemisettes possédez-vous actuellement ?",
+answers:[
+"0 à 2",
+"3 à 5",
+"Je préfère garder cette information confidentielle"
+]
+}
 
-        const maxX = window.innerWidth - rect.width;
-        const maxY = window.innerHeight - rect.height;
+];
 
-        nonBtn.style.left = Math.random()*maxX + "px";
-        nonBtn.style.top = Math.random()*maxY + "px";
-    }
+let current = 0;
+
+function updateBar(){
+document.getElementById("bar").style.width =
+(current/(questions.length))*100 + "%";
+}
+
+function render(){
+
+updateBar();
+
+if(current < questions.length){
+
+let q = questions[current];
+
+let html = `
+<h1>${q.title}</h1>
+<p>${q.text}</p>
+`;
+
+q.answers.forEach(a=>{
+html += `<button class="answer" onclick="nextQuestion()">${a}</button>`;
 });
 
-document.getElementById("oui").onclick = function(){
-    document.body.innerHTML = `
-        <div style="
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            height:100vh;
-            font-family:Arial;
-            text-align:center;
-            background:#22c55e;
-            color:white;
-            flex-direction:column;
-        ">
-            <h1>🎉 Excellente réponse !</h1>
-            <h2>Le comité de lutte contre les chemisettes vous remercie.</h2>
-        </div>
-    `;
-};
+document.getElementById("game").innerHTML = html;
+}
+else{
+showResult();
+}
+}
 
-nonBtn.onclick = function(){
-    alert("❌ Mauvaise réponse, réessayez...");
-};
+function nextQuestion(){
+current++;
+render();
+}
+
+function showResult(){
+
+document.getElementById("bar").style.width="100%";
+
+document.getElementById("game").innerHTML=`
+
+<h1>📊 Diagnostic terminé</h1>
+
+<h2>Analyse en cours...</h2>
+
+<p>✅ Analyse du col</p>
+<p>✅ Analyse des manches</p>
+<p>✅ Analyse des choix de vie</p>
+<p>⚠️ Analyse du dressing</p>
+
+<hr>
+
+<h2 style="color:red">
+Diagnostic : CHEMISETTOSE AVANCÉE
+</h2>
+
+<p>
+Le patient présente plusieurs facteurs de risque :
+</p>
+
+<ul style="text-align:left">
+<li>Attirance persistante pour les manches courtes.</li>
+<li>Confiance excessive envers les chemises à carreaux.</li>
+<li>Résistance aux remarques des collègues.</li>
+<li>Absence de remise en question textile.</li>
+</ul>
+
+<p>
+Taux de rétablissement estimé : <b>87%</b>
+avec accompagnement et bienveillance.
+</p>
+
+<button onclick="recover()">
+Je reconnais mes erreurs
+</button>
+
+`;
+}
+
+function recover(){
+
+document.getElementById("game").innerHTML=`
+
+<h1>🎉 Félicitations</h1>
+
+<h2>Début de réinsertion vestimentaire validé</h2>
+
+<p>
+Votre dossier a été transmis au Comité de Protection
+contre les Chemisettes.
+</p>
+
+<p>
+Un polo propre et une chemise à manches longues
+vous seront attribués dans les plus brefs délais.
+</p>
+
+<p>
+Merci pour votre coopération.
+</p>
+
+`;
+}
+
+render();
 
 </script>
 
