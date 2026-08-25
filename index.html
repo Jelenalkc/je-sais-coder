@@ -3,240 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnostic Vestimentaire</title>
+<title>Alerte Élégance - Institut du Style</title>
 
 <style>
-body{
-    font-family:Arial,sans-serif;
-    background:linear-gradient(135deg,#1e3a8a,#2563eb);
-    margin:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
+body {
+    font-family: Arial, sans-serif;
+    /* On passe sur des couleurs plus "Costume / VIP" */
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
-.card{
-    background:white;
-    width:700px;
-    max-width:90%;
-    padding:40px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 10px 25px rgba(0,0,0,.2);
+.card {
+    background: white;
+    width: 700px;
+    max-width: 90%;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
 }
 
-h1{
-    color:#1e3a8a;
+h1 {
+    color: #0f172a;
 }
 
-button{
-    padding:12px 20px;
-    margin:10px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    background:#2563eb;
-    color:white;
-    font-size:16px;
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
 }
 
-button:hover{
-    background:#1d4ed8;
+button:hover {
+    background: #fbbf24; /* Touche dorée au survol */
+    color: black;
+    font-weight: bold;
 }
 
-.answer{
-    display:block;
-    width:100%;
+.answer {
+    display: block;
+    width: 100%;
 }
 
-.progress{
-    height:10px;
-    background:#ddd;
-    border-radius:20px;
-    overflow:hidden;
-    margin-bottom:25px;
+.progress {
+    height: 10px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
 }
 
-.bar{
-    height:100%;
-    width:0%;
-    background:#22c55e;
-    transition:.3s;
+.bar {
+    height: 100%;
+    width: 0%;
+    background: #fbbf24; /* Barre de progression dorée */
+    transition: 0.4s ease-out;
 }
 </style>
 </head>
 <body>
 
 <div class="card">
-
-<div class="progress">
-<div class="bar" id="bar"></div>
-</div>
-
-<div id="game"></div>
-
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+    <div id="game"></div>
 </div>
 
 <script>
-
 const questions = [
-
 {
-title:"🧪 Institut National de Surveillance des Chemisettes",
-text:"Bonjour Ludo. Plusieurs collègues ont signalé des anomalies vestimentaires. Acceptez-vous de participer à ce diagnostic ?",
-answers:["Je participe"]
+    title: "🚨 Alerte de l'Institut National du Style",
+    text: "Bonjour. Nos radars ont détecté une anomalie majeure dans les locaux ce matin. Le niveau d'élégance du sujet 'Ludo' a dépassé tous les seuils de sécurité. Lancez l'analyse.",
+    answers: ["Lancer le scan thermique d'élégance 🔍"]
 },
-
 {
-title:"Question 1",
-text:"Lorsque vous voyez une chemisette à manches courtes :",
-answers:[
-"Je change discrètement de trottoir",
-"Je demande conseil à une personne élégante",
-"Je me dis : magnifique, j'en prends trois"
-]
+    title: "Question 1",
+    text: "Nos caméras confirment la présence d'un COSTUME COMPLET. Quelle a été votre première pensée en le voyant ?",
+    answers: [
+        "J'ai cru que c'était le nouveau PDG",
+        "J'ai vérifié si j'avais raté une invitation à un mariage",
+        "J'ai failli lui demander un autographe"
+    ]
 },
-
 {
-title:"Question 2",
-text:"Selon vous, la chemisette est :",
-answers:[
-"Une erreur de parcours",
-"Un avertissement de la nature",
-"L'apogée de la mode masculine"
-]
+    title: "Question 2",
+    text: "L'absence de chemisette est totale. Comment expliquez-vous ce phénomène inattendu ?",
+    answers: [
+        "Il a été secrètement remplacé par un agent du MI6",
+        "Notre précédent traitement de choc a fonctionné",
+        "Il prépare le braquage du siècle au Casino de Monte-Carlo"
+    ]
 },
-
 {
-title:"Question 3",
-text:"Que ressentez-vous devant un polo bien coupé ?",
-answers:[
-"Du respect",
-"De l'admiration",
-"De la jalousie"
-]
-},
-
-{
-title:"Question 4",
-text:"Combien de chemisettes possédez-vous actuellement ?",
-answers:[
-"0 à 2",
-"3 à 5",
-"Je préfère garder cette information confidentielle"
-]
+    title: "Question 3",
+    text: "Le niveau de 'Flow' actuel du sujet éblouit l'open space. Que préconise le protocole ?",
+    answers: [
+        "L'appeler exclusivement 'Monsieur' toute la journée",
+        "Lui dérouler un tapis rouge jusqu'à la machine à café",
+        "Distribuer des lunettes de soleil aux collègues"
+    ]
 }
-
 ];
 
 let current = 0;
 
 function updateBar(){
-document.getElementById("bar").style.width =
-(current/(questions.length))*100 + "%";
+    document.getElementById("bar").style.width = (current / (questions.length)) * 100 + "%";
 }
 
 function render(){
+    updateBar();
 
-updateBar();
+    if(current < questions.length){
+        let q = questions[current];
+        let html = `
+            <h1>${q.title}</h1>
+            <p>${q.text}</p>
+        `;
 
-if(current < questions.length){
+        q.answers.forEach(a => {
+            html += `<button class="answer" onclick="nextQuestion()">${a}</button>`;
+        });
 
-let q = questions[current];
-
-let html = `
-<h1>${q.title}</h1>
-<p>${q.text}</p>
-`;
-
-q.answers.forEach(a=>{
-html += `<button class="answer" onclick="nextQuestion()">${a}</button>`;
-});
-
-document.getElementById("game").innerHTML = html;
-}
-else{
-showResult();
-}
+        document.getElementById("game").innerHTML = html;
+    } else {
+        showResult();
+    }
 }
 
 function nextQuestion(){
-current++;
-render();
+    current++;
+    render();
 }
 
 function showResult(){
+    document.getElementById("bar").style.width = "100%";
 
-document.getElementById("bar").style.width="100%";
-
-document.getElementById("game").innerHTML=`
-
-<h1>📊 Diagnostic terminé</h1>
-
-<h2>Analyse en cours...</h2>
-
-<p>✅ Analyse du col</p>
-<p>✅ Analyse des manches</p>
-<p>✅ Analyse des choix de vie</p>
-<p>⚠️ Analyse du dressing</p>
-
-<hr>
-
-<h2 style="color:red">
-Diagnostic : CHEMISETTOSE AVANCÉE
-</h2>
-
-<p>
-Le patient présente plusieurs facteurs de risque :
-</p>
-
-<ul style="text-align:left">
-<li>Attirance persistante pour les manches courtes.</li>
-<li>Confiance excessive envers les chemises à carreaux.</li>
-<li>Résistance aux remarques des collègues.</li>
-<li>Absence de remise en question textile.</li>
-</ul>
-
-<p>
-Taux de rétablissement estimé : <b>87%</b>
-avec accompagnement et bienveillance.
-</p>
-
-<button onclick="recover()">
-Je reconnais mes erreurs
-</button>
-
-`;
+    document.getElementById("game").innerHTML = `
+        <h1>📊 Analyse Terminée</h1>
+        <h2>Résultats du scan en cours...</h2>
+        <p>✅ Disparition totale des manches courtes</p>
+        <p>✅ Ajustement de la veste : Parfait</p>
+        <p>✅ Indice de prestance : +9000%</p>
+        <p>⚠️ Risque de jalousie des collègues : Maximal</p>
+        <hr>
+        <h2 style="color: #d97706;">
+            Diagnostic : SYNDROME DE JAMES BOND
+        </h2>
+        <p>
+            Le patient présente des symptômes irréversibles de grande classe. Le virus de la <i>Chemisettose</i> a été totalement éradiqué et remplacé par une aura de charisme absolu.
+        </p>
+        <p>
+            Taux de réussite vestimentaire : <b>100%</b>.
+        </p>
+        <button style="background: #fbbf24; color: black; font-weight: bold;" onclick="recover()">
+            Valider ce miracle
+        </button>
+    `;
 }
 
 function recover(){
-
-document.getElementById("game").innerHTML=`
-
-<h1>🎉 Félicitations</h1>
-
-<h2>Début de réinsertion vestimentaire validé</h2>
-
-<p>
-Votre dossier a été transmis au Comité de Protection
-contre les Chemisettes.
-</p>
-
-<p>
-Un polo propre et une chemise à manches longues
-vous seront attribués dans les plus brefs délais.
-</p>
-
-<p>
-Merci pour votre coopération.
-</p>
-
-`;
+    document.getElementById("game").innerHTML = `
+        <h1>🎩 Félicitations Ludo !</h1>
+        <h2>L'Institut est fier de vous.</h2>
+        <p>
+            Votre transformation spectaculaire est une source d'inspiration pour tout le service.
+        </p>
+        <p>
+            <b>Attention :</b> Maintenir un tel niveau de style implique de grandes responsabilités. Vos collègues ont désormais de très hautes attentes.
+        </p>
+        <p>
+            <i>(Signé : Le Comité de Soutien aux Costumes)</i>
+        </p>
+    `;
 }
 
 render();
-
 </script>
 
 </body>
